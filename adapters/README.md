@@ -7,6 +7,10 @@ To regenerate:
 ./build.sh
 ```
 
+CI runs the same build and fails any pull request where the regenerated files
+differ from what is committed, so remember to run the script and commit its
+output whenever you change anything under `skills/` or `build.sh`.
+
 ## claude-code/
 
 A Claude Code plugin. Install it from any terminal with Claude Code:

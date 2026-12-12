@@ -25,6 +25,8 @@ echo "Building adapters..."
 
 # ── Claude Code ───────────────────────────────────────────────────────────────
 echo "  [claude-code]"
+# Regenerate from a clean slate so adapters for deleted or renamed skills do not linger.
+rm -rf "$ADAPTERS_DIR/claude-code/skills"
 for skill_dir in "$SKILLS_DIR"/*/; do
   skill_name=$(basename "$skill_dir")
   skill_file="$skill_dir/skill.md"
@@ -62,6 +64,7 @@ done
 # ── Cursor ────────────────────────────────────────────────────────────────────
 echo "  [cursor]"
 cursor_rules_dir="$ADAPTERS_DIR/cursor/.cursor/rules"
+rm -rf "$cursor_rules_dir"
 mkdir -p "$cursor_rules_dir"
 
 for skill_dir in "$SKILLS_DIR"/*/; do
