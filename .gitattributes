@@ -1,0 +1,4 @@
+# Normalize line endings so ./build.sh produces identical adapters on every OS.
+# Without this, a Windows checkout with core.autocrlf=true feeds CRLF into the
+# generator and writes stray carriage returns into the generated frontmatter.
+* text=auto eol=lf

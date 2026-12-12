@@ -1,0 +1,35 @@
+name: Verify adapters
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-adapters-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: adapters/ matches skills/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Rebuild adapters
+        run: ./build.sh
+
+      - name: Fail if adapters drifted
+        run: |
+          if [ -n "$(git status --porcelain -- adapters/)" ]; then
+            echo "::error title=Stale adapters::adapters/ is out of date with skills/. Run ./build.sh and commit the regenerated files."
+            git --no-pager status --short -- adapters/
+            git --no-pager diff -- adapters/
+            exit 1
+          fi
+          echo "adapters/ is up to date with skills/."
